@@ -72,7 +72,7 @@ dependencies:
   # HDF5: The HDF5 Data Model Specification
   # https://www.hdfgroup.org/solutions/hdf5/
   # https://anaconda.org/channels/conda-forge/packages/hdf5/overview
-  - hdf5 * mpi_mpich*
+  - hdf5 * nompi*
   # h5netcdf: NetCDF4-optimized frontend for h5py
   # https://github.com/h5netcdf/h5netcdf
   # https://anaconda.org/channels/conda-forge/packages/h5netcdf/overview
@@ -84,10 +84,10 @@ dependencies:
   # C and Fortran NetCDF library support
   # https://github.com/Unidata/netcdf-c
   # https://anaconda.org/channels/conda-forge/packages/libnetcdf/overview
-  - libnetcdf * mpi_mpich*
+  - libnetcdf * nompi*
   # https://github.com/Unidata/netcdf-fortran
   # https://anaconda.org/channels/conda-forge/packages/netcdf-fortran/overview
-  - netcdf-fortran * mpi_mpich*
+  - netcdf-fortran * nompi*
   # netcdf4: Python interface to the netCDF C library
   # https://github.com/Unidata/netcdf4-python
-  - netcdf4 * mpi_mpich*
+  - netcdf4 * nompi*
