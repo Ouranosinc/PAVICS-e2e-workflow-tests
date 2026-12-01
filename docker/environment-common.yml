@@ -203,7 +203,7 @@ dependencies:
 
   # pytest: The pytest framework makes it easy to write small tests, yet scales to support complex functional testing
   # https://github.com/pytest-dev/pytest
-  - pytest
+  - pytest >=9.2.0
   # pytest-tornasync: pytest plugin for testing Tornado applications
   # Needed to run notebook tests
   # Missing indirect recursive dependencies somewhere, should not need to manually add it here.
