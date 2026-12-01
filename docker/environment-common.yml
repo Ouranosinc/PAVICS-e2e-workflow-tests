@@ -109,7 +109,7 @@ dependencies:
   - pscript
   # Panel: The powerful data exploration & web app framework for Python
   # https://github.com/holoviz/panel
-  - panel >= 1.9.5, != 1.11.1
+  - panel >= 1.9.5, < 1.10  # Newer versions break panel: "Panel could not load resources from its Jupyter server extension."
   # pyviz-comms: Simple bidirectional communication architecture between Python and JavaScript
   - pyviz_comms  # (was labextension pyviz/jupyterlab_pyviz in jupyterlab v2)
   # holoviews: A high-level plotting API for the PyData ecosystem built on HoloViews.
