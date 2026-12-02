@@ -33,7 +33,7 @@ dependencies:
   - matplotlib
   # numpy: fundamental package for scientific computing with Python
   # https://github.com/numpy/numpy
-  - numpy >= 1.25.0
+  - numpy >= 2.2.0
   # pandas: data structures and data analysis tools for Python
   # https://github.com/pandas-dev/pandas
   # - pandas  # managed by core libraries
@@ -109,7 +109,7 @@ dependencies:
   - pscript
   # Panel: The powerful data exploration & web app framework for Python
   # https://github.com/holoviz/panel
-  - panel >= 1.2.2
+  - panel >= 1.9.5, < 1.10  # Newer versions break panel: "Panel could not load resources from its Jupyter server extension."
   # pyviz-comms: Simple bidirectional communication architecture between Python and JavaScript
   - pyviz_comms  # (was labextension pyviz/jupyterlab_pyviz in jupyterlab v2)
   # holoviews: A high-level plotting API for the PyData ecosystem built on HoloViews.
@@ -203,7 +203,7 @@ dependencies:
 
   # pytest: The pytest framework makes it easy to write small tests, yet scales to support complex functional testing
   # https://github.com/pytest-dev/pytest
-  - pytest
+  - pytest >=9.2.0
   # pytest-tornasync: pytest plugin for testing Tornado applications
   # Needed to run notebook tests
   # Missing indirect recursive dependencies somewhere, should not need to manually add it here.
