@@ -5,6 +5,8 @@ FROM continuumio/miniconda3
 
 # No interactive apt calls
 ENV DEBIAN_FRONTEND=noninteractive
+# Do not emit warnings for root Python usage
+ENV PIP_ROOT_USER_ACTION=ignore
 
 LABEL org.opencontainers.image.authors="Ouranosinc"
 # LABEL org.opencontainers.image.created="2026-01-23T45:67:89Z" # FIXME: This needs to be revised. See work in https://github.com/Ouranosinc/PAVICS-e2e-workflow-tests/pull/167
@@ -12,6 +14,7 @@ LABEL org.opencontainers.image.description="The Ouranosinc PAVICS Jupyter enviro
 # LABEL org.opencontainers.image.license="Apache-2.0"  # FIXME: Not compatible with the continuumio/miniconda3 ToU.
 LABEL org.opencontainers.image.source="https://github.com/Ouranosinc/pavics-e2e-workflow-tests"
 LABEL org.opencontainers.image.title="pavics-e2e-workflow-tests"
+LABEL org.opencontainers.image.url="https://hub.docker.com/r/pavics/workflow-tests"
 LABEL org.opencontainers.image.vendor="Ouranos Inc."
 # LABEL org.opencontainers.image.version="v1.2.3.4.5" FIXME: This needs to be revised. See work in https://github.com/Ouranosinc/PAVICS-e2e-workflow-tests/pull/167
 
@@ -51,11 +54,14 @@ RUN groupadd --gid 1000 jenkins && \
 # DEBUG conda.common._logic:_run_sat(607): Invoking SAT with clause count: 2500273
 
 # Copy birdy environment configuration
-COPY environment.yml /environment.yml
+COPY environment-core.yml /environment-core.yml
+COPY environment-common.yml /environment-common.yml
 
 # use umask 0000 so that the files for the new environment are usable by user 'jenkins' for the jupyter-conda-extension
 RUN umask 0000 && \
-    mamba create --name birdy --file /environment.yml "python>=3.12,<3.13" --yes && \
+    mamba create --name birdy --file /environment-core.yml --yes && \
+    mamba env update --name birdy --file /environment-common.yml --yes && \
+    mamba install --name birdy -c cdat esgf-compute-api && \
     mamba env export --name birdy | tee /conda-env-export-final.yml && \
     mamba clean --all --yes && \
     du -sh /opt/conda 2>&1 | tee /conda-envs-size-final.txt

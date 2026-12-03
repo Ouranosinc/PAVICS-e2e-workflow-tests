@@ -10,7 +10,7 @@ set -x
 
 # emulate "clean after checkout" of single branch pipeline
 if [ x"${TEST_ALL_SKIP_CLEANUP}" != x"true" ]; then
-  git clean -fdx
+    git clean -fdx
 fi
 
 
@@ -139,8 +139,8 @@ if [ x"$TEST_LOCAL_NOTEBOOKS" = xtrue ]; then
 fi
 
 if [ x"$ALLOWLIST_NOTEBOOKS" != x ]; then
-  # Allowlist of notebooks to test, can be set by Jenkins job parameters.
-  NOTEBOOKS_TO_TEST="$ALLOWLIST_NOTEBOOKS"
+    # Allowlist of notebooks to test, can be set by Jenkins job parameters.
+    NOTEBOOKS_TO_TEST="$ALLOWLIST_NOTEBOOKS"
 fi
 
 # last notebooks higher chance for name clash
@@ -164,7 +164,6 @@ conda list -n birdy --explicit > $LIST_EXPLICIT_FILE
 PIP_FREEZE_FILE="$ENV_DUMP_DIR/pip-freeze-birdy-requirements.txt"
 rm -fv $PIP_FREEZE_FILE
 pip freeze > $PIP_FREEZE_FILE
-
 
 # exit with runtest exit code
 exit $EXIT_CODE

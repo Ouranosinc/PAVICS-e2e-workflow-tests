@@ -37,7 +37,7 @@ if [ ! -z "$PAVICS_HOST" ]; then
     fi
 
     if [ x"${RUN_TEST_SKIP_DIFF}" != x"true" ]; then
-      git diff  # not working for notebooks from other repos
+        git diff  # not working for notebooks from other repos
     fi
 fi
 
