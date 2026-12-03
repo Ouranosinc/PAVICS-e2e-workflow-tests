@@ -10,7 +10,6 @@ on:
       - "docker/environment-core.yml"
     tags:
       - "docker-*"
-      - "release-*"
 
 concurrency:
   # For a given workflow, if we push to the same branch, cancel all previous builds on that branch except on master.
@@ -22,7 +21,7 @@ permissions:
 
 jobs:
   build-publish:
-    name: Build and publish (Magpie)
+    name: Build and publish
     runs-on: ubuntu-latest
     env:
       IMAGE_NAME: "pavics/workflow-tests"
@@ -46,7 +45,6 @@ jobs:
           tags: |
             type=raw,value=latest,enable={{is_default_branch}}
             type=match,pattern=docker-(.*),group=1
-            type=match,pattern=release-(.*),group=1
 
       - name: Login to Docker Hub
         uses: docker/login-action@81c6f93d4bc991e510b342a00b419b3bb4efc5c6 # v4.7.0

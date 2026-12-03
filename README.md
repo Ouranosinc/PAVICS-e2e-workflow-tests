@@ -1,6 +1,6 @@
 # PAVICS-e2e-workflow-tests
 
-PAVICS JupyterHub User Image Repository.
+PAVICS JupyterHub User Image and corresponding user-level end-to-end workflow tests.
 
 ## Description
 
