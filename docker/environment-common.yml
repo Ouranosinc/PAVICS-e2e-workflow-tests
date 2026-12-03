@@ -12,7 +12,7 @@ dependencies:
 
   # cartopy: Python library for cartographic projections and geospatial data visualization
   # https://github.com/SciTools/cartopy
-  - cartopy >= 0.23
+  - cartopy >= 0.23, < 0.26
   # cftime: A Python library for handling time in netCDF files
   # https://github.com/Unidata/cftime
   # - cftime  # managed by core libraries
